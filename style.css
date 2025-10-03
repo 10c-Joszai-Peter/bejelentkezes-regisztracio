@@ -1,0 +1,190 @@
+/* Alap body és háttér */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: url('https://images.unsplash.com/photo-1620121478247-ec786b9be2fa?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8YXBwbGUlMjBiYWNrZ3JvdW5kfGVufDB8fDB8fHww') no-repeat center center/cover;
+  background-attachment: fixed;
+  color: #333;
+}
+
+/* Nagy üdvözlő szöveg */
+#wlc {
+  font-family: 'Times New Roman', Times, serif;
+  font-style: italic;
+  font-size: 3rem;
+  color: #f28582;
+  margin-bottom: 2rem;
+  user-select: none;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+}
+
+/* Központi dobozok - login és register */
+#login-box,
+#register-box {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 2rem 2.5rem;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  width: 320px;
+  text-align: center;
+  transition: opacity 0.4s ease;
+}
+
+/* Címsorok */
+h2 {
+  margin-bottom: 1.5rem;
+  color: #1c3d72;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  font-size: 40px;
+}
+
+/* Input mezők */
+input {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 1rem;
+  border: 2px solid #d0d7de;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  box-sizing: border-box;
+}
+
+input:focus {
+  outline: none;
+  border-color: #1e82d4;
+  box-shadow: 0 0 8px rgba(30, 130, 212, 0.5);
+}
+
+/* Gombok */
+button {
+  width: 100%;
+  padding: 12px 0;
+  background: linear-gradient(90deg, #1e82d4, #0d47a1);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.4s ease;
+}
+
+button:hover {
+  background: linear-gradient(90deg, #2196f3, #0b3d91);
+}
+
+/* Linkek */
+p {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  color: #555;
+}
+
+p a {
+  color: #1e82d4;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+p a:hover {
+  text-decoration: underline;
+  color: #0d47a1;
+}
+
+/* Üzenetek */
+#login-msg p,
+#register-msg p {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+}
+
+#login-msg p[style*="red"],
+#register-msg p[style*="red"] {
+  color: #d32f2f !important;
+  font-weight: 700;
+}
+
+#login-msg p[style*="green"],
+#register-msg p[style*="green"] {
+  color: #388e3c !important;
+  font-weight: 700;
+}
+
+/* Modal háttér */
+.modal {
+  display: none; /* alapból rejtve */
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+/* Modal tartalom */
+.modal-content {
+  background: #fff;
+  margin: 15% auto;
+  padding: 2rem;
+  border-radius: 12px;
+  width: 320px;
+  text-align: center;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.3);
+  animation: fadeIn 0.3s ease;
+  position: relative;
+}
+
+/* Bezáró X */
+#close-modal {
+  position: absolute;
+  right: 15px;
+  top: 10px;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: #888;
+  transition: color 0.3s ease;
+}
+
+#close-modal:hover {
+  color: #000;
+}
+
+/* Animációk */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+  100% { transform: translateX(0); }
+}
+
+.shake {
+  animation: shake 0.35s ease;
+}
